@@ -121,10 +121,11 @@ img{max-width:100%;display:block}
 .hero{background:var(--azul);background-image:var(--dots),linear-gradient(var(--azul),#5cc0ff);background-size:14px 14px,auto;padding:34px 0 56px;border-bottom:var(--borda)}
 .panel{position:relative;border:6px solid var(--tinta);border-radius:18px;box-shadow:10px 10px 0 var(--tinta);overflow:hidden;background:#fff}
 .hero .panel img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.caption{position:absolute;left:18px;top:18px;max-width:min(520px,62%);background:var(--amarelo);border:var(--borda);box-shadow:var(--sombra);padding:14px 18px;transform:rotate(-1.5deg)}
-.caption h1{font-size:clamp(26px,4.2vw,54px)}
+.caption{position:relative;z-index:2;display:inline-block;max-width:820px;background:var(--amarelo);border:var(--borda);box-shadow:var(--sombra);padding:14px 20px;margin:0 0 22px 6px;transform:rotate(-1.2deg)}
+.caption h1{font-size:clamp(30px,5vw,62px)}
 .caption h1 em{font-style:normal;color:var(--vermelho)}
-.burst{position:absolute;right:-6px;top:10px;width:170px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;
+.stage{position:relative}
+.burst{position:absolute;z-index:3;right:-22px;top:-48px;width:160px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;
   background:var(--vermelho);color:#fff;font-family:'Anton',sans-serif;text-transform:uppercase;font-size:20px;line-height:1.05;padding:28px;transform:rotate(8deg);
   clip-path:polygon(50% 0,61% 18%,82% 8%,80% 30%,100% 34%,86% 50%,100% 66%,80% 70%,82% 92%,61% 82%,50% 100%,39% 82%,18% 92%,20% 70%,0 66%,14% 50%,0 34%,20% 30%,18% 8%,39% 18%);
   filter:drop-shadow(0 0 0 #000)}
@@ -137,11 +138,9 @@ img{max-width:100%;display:block}
 .hero-row p{font-size:clamp(16px,2vw,19px);font-weight:600;color:#fff;max-width:560px;text-shadow:2px 2px 0 rgba(0,0,0,.35)}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
 @media (max-width:760px){
-  .caption{position:relative;left:auto;top:auto;max-width:none;margin:-4px -4px 0;transform:none;border-width:0 0 4px;box-shadow:none}
-  .burst{width:118px;font-size:14px;padding:18px;top:auto;bottom:8px;right:6px}
-  .burst span{font-size:20px}
+  .burst{width:110px;font-size:13px;padding:16px;top:-34px;right:-8px}
+  .burst span{font-size:19px}
   .balloon{display:none}
-  .hero .panel{display:flex;flex-direction:column-reverse}
 }
 .pave{height:18px;background:var(--pave);background-size:36px 36px;border-bottom:var(--borda)}
 
@@ -245,10 +244,12 @@ footer .inner{padding:30px 0 calc(30px + env(safe-area-inset-bottom));display:fl
   <!-- CAPA -->
   <section class="hero">
     <div class="wrap">
-      <div class="panel">
-        <img src="img/capa-hq.webp" srcset="img/capa-hq-900.webp 900w, img/capa-hq.webp 1600w" sizes="(max-width:1200px) 100vw, 1160px" alt="Jeferson Strujak e Marcelo Perseke em desenho de quadrinhos, nos microfones do 41 Cast, com o Jardim Botânico, um biarticulado, um tubo e araucárias de Curitiba ao fundo" fetchpriority="high">
-        <div class="caption">
-          <h1 class="display">Histórias, ideias e pessoas da <em>nossa terrinha!</em></h1>
+      <div class="caption">
+        <h1 class="display">Histórias, ideias e pessoas da <em>nossa terrinha!</em></h1>
+      </div>
+      <div class="stage">
+        <div class="panel">
+          <img src="img/capa-hq.webp" srcset="img/capa-hq-900.webp 900w, img/capa-hq.webp 1600w" sizes="(max-width:1200px) 100vw, 1160px" alt="Jeferson Strujak e Marcelo Perseke em desenho de quadrinhos, nos microfones do 41 Cast, com o Jardim Botânico, um biarticulado, um tubo e araucárias de Curitiba ao fundo" fetchpriority="high">
         </div>
         <div class="burst"><div>Toda sexta<span>19h30</span></div></div>
       </div>
