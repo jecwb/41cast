@@ -1,5 +1,9 @@
 # Changelog do site 41cast.com.br
 
+## v2.1.0 (29/12/2026)
+- Nova seção Apresentadores, logo depois da capa: Jeferson Strujak e Marcelo Perseke, com foto e Instagram de cada um.
+- Link Apresentadores no menu do topo.
+
 ## v2.0.0 (29/12/2026)
 - Visual novo, na cara da marca: fundo escuro, letras grandes e a arte oficial do 41 Cast (rua à noite) na capa.
 - Seções: capa com "Episódio novo toda sexta, 19h30", temas (futebol, música, arte, cultura pop), episódios do YouTube, onde ouvir, redes e contato.
