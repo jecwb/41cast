@@ -1,78 +1,51 @@
-const CACHE_NAME = "41cast-v1";
+// 41 Cast - service worker
+// Páginas: busca na internet primeiro (o site novo aparece na hora) e usa o cache só sem conexão.
+// Imagens e ícones: usa o cache primeiro.
+const CACHE_NAME = "41cast-v2.0.0";
 const urlsToCache = [
   "/",
   "/index.html",
-  "/doar.html",
   "/manifest.json",
   "/icons/icon-192.png",
-  "/icons/icon-512.png"
+  "/icons/icon-512.png",
+  "/img/capa-41cast.jpg",
+  "/img/capa-41cast-900.jpg"
 ];
 
-// Instalação do Service Worker
 self.addEventListener("install", event => {
-  console.log('Service Worker: Instalando...');
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => {
-        console.log('Service Worker: Cacheando arquivos');
-        return cache.addAll(urlsToCache);
-      })
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(urlsToCache)).then(() => self.skipWaiting()));
 });
 
-// Ativação do Service Worker
 self.addEventListener("activate", event => {
-  console.log('Service Worker: Ativando...');
   event.waitUntil(
-    caches.keys().then(cacheNames => {
-      return Promise.all(
-        cacheNames.map(cache => {
-          if (cache !== CACHE_NAME) {
-            console.log('Service Worker: Limpando cache antigo');
-            return caches.delete(cache);
-          }
-        })
-      );
-    }).then(() => self.clients.claim())
+    caches.keys()
+      .then(names => Promise.all(names.filter(n => n !== CACHE_NAME).map(n => caches.delete(n))))
+      .then(() => self.clients.claim())
   );
 });
 
-// Interceptação de requisições
 self.addEventListener("fetch", event => {
-  console.log('Service Worker: Buscando', event.request.url);
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return; // YouTube, fontes etc. passam direto
+
+  if (req.mode === "navigate") {
+    event.respondWith(
+      fetch(req)
+        .then(res => { const copy = res.clone(); caches.open(CACHE_NAME).then(c => c.put(req, copy)); return res; })
+        .catch(() => caches.match(req).then(r => r || caches.match("/index.html")))
+    );
+    return;
+  }
+
   event.respondWith(
-    caches.match(event.request)
-      .then(response => {
-        // Retorna do cache se encontrado
-        if (response) {
-          return response;
-        }
-        
-        // Se não encontrou no cache, busca na rede
-        return fetch(event.request)
-          .then(response => {
-            // Verifica se a resposta é válida
-            if (!response || response.status !== 200 || response.type !== 'basic') {
-              return response;
-            }
-            
-            // Clona a resposta para poder cachear
-            const responseToCache = response.clone();
-            
-            caches.open(CACHE_NAME)
-              .then(cache => {
-                cache.put(event.request, responseToCache);
-              });
-            
-            return response;
-          })
-          .catch(() => {
-            // Fallback para página offline se necessário
-            if (event.request.mode === 'navigate') {
-              return caches.match('/index.html');
-            }
-          });
-      })
+    caches.match(req).then(hit => hit || fetch(req).then(res => {
+      if (res && res.status === 200 && res.type === "basic") {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then(c => c.put(req, copy));
+      }
+      return res;
+    }))
   );
 });

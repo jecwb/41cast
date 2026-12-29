@@ -1,0 +1,14 @@
+# Changelog do site 41cast.com.br
+
+## v2.0.0 (29/12/2026)
+- Visual novo, na cara da marca: fundo escuro, letras grandes e a arte oficial do 41 Cast (rua à noite) na capa.
+- Seções: capa com "Episódio novo toda sexta, 19h30", temas (futebol, música, arte, cultura pop), episódios do YouTube, onde ouvir, redes e contato.
+- Saíram: comunidade do WhatsApp, grupo de mensagens do WhatsApp, botão flutuante do WhatsApp, APOIA.se e a página de doação (doar.html).
+- Entrou o TikTok @41castcwb.
+- Imagem própria para compartilhar o link (img/og-41cast.jpg).
+- App (PWA) mantido; o service worker agora busca a página nova na internet primeiro.
+- Endereços antigos que não existem mais (como /doar.html) mostram uma página que volta para o início.
+- Versão anterior guardada na branch backup-2026-12-29.
+
+## v1 (até 29/12/2026)
+- Página de links com plataformas, WhatsApp, redes e doação.
