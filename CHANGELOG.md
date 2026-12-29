@@ -1,8 +1,11 @@
 # Changelog do site 41cast.com.br
 
 ## v2.1.0 (29/12/2026)
-- Nova seção Apresentadores, logo depois da capa: Jeferson Strujak e Marcelo Perseke, com foto e Instagram de cada um.
-- Link Apresentadores no menu do topo.
+- Visual novo em estilo HQ (quadrinhos): contornos pretos grossos, sombras chapadas, retícula de pontos, balões e cores fortes (amarelo, vermelho de biarticulado, azul do céu, verde de araucária).
+- Capa desenhada em quadrinhos com Jeferson Strujak e Marcelo Perseke nos microfones, com Jardim Botânico, biarticulado, tubo e araucárias de Curitiba ao fundo.
+- Nova seção Apresentadores, com um retrato em quadrinhos de cada um e o Instagram deles.
+- Faixa de petit-pavé com o pinhão, como nas calçadas de Curitiba.
+- Títulos mantidos na fonte grossa do logo.
 
 ## v2.0.0 (29/12/2026)
 - Visual novo, na cara da marca: fundo escuro, letras grandes e a arte oficial do 41 Cast (rua à noite) na capa.

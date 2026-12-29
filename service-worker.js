@@ -1,15 +1,15 @@
 // 41 Cast - service worker
 // Páginas: busca na internet primeiro (o site novo aparece na hora) e usa o cache só sem conexão.
 // Imagens e ícones: usa o cache primeiro.
-const CACHE_NAME = "41cast-v2.0.0";
+const CACHE_NAME = "41cast-v2.1.0";
 const urlsToCache = [
   "/",
   "/index.html",
   "/manifest.json",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
-  "/img/capa-41cast.jpg",
-  "/img/capa-41cast-900.jpg"
+  "/img/capa-hq.webp",
+  "/img/capa-hq-900.webp"
 ];
 
 self.addEventListener("install", event => {
