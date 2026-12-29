@@ -1,5 +1,8 @@
 # Changelog do site 41cast.com.br
 
+## v2.1.1 (29/12/2026)
+- Desenhos da capa e do retrato do Jeferson refeitos com camiseta azul lisa, sem personagem estampado.
+
 ## v2.1.0 (29/12/2026)
 - Visual novo em estilo HQ (quadrinhos): contornos pretos grossos, sombras chapadas, retícula de pontos, balões e cores fortes (amarelo, vermelho de biarticulado, azul do céu, verde de araucária).
 - Capa desenhada em quadrinhos com Jeferson Strujak e Marcelo Perseke nos microfones, com Jardim Botânico, biarticulado, tubo e araucárias de Curitiba ao fundo.
