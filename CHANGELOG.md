@@ -1,5 +1,8 @@
 # Changelog do site 41cast.com.br
 
+## v2.1.2 (01/01/2027)
+- Links do Facebook trocados para a página nova 41 Cast - Podcast (a antiga foi banida).
+
 ## v2.1.1 (29/12/2026)
 - Desenhos da capa e do retrato do Jeferson refeitos com camiseta azul lisa, sem personagem estampado.
 

@@ -1,7 +1,7 @@
 // 41 Cast - service worker
 // Páginas: busca na internet primeiro (o site novo aparece na hora) e usa o cache só sem conexão.
 // Imagens e ícones: usa o cache primeiro.
-const CACHE_NAME = "41cast-v2.1.1";
+const CACHE_NAME = "41cast-v2.1.2";
 const urlsToCache = [
   "/",
   "/index.html",
